@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CalculadoraApplication</name>
+    </assembly>
+    <members>
+        <member name="T:CalculadoraApplication.Controllers.CalculadoraController">
+            <summary>
+            Controller responsável por cálculos geométricos
+            </summary>
+        </member>
+        <member name="M:CalculadoraApplication.Controllers.CalculadoraController.#ctor(CalculadoraApplication.Service.ICalculadoraService)">
+            <summary>
+            Construtor do CalculadoraController
+            </summary>
+            <param name="calculadoraService">Serviço de cálculos</param>
+        </member>
+        <member name="M:CalculadoraApplication.Controllers.CalculadoraController.CalcularArea(System.Object)">
+            <summary>
+            Calcula a área de uma forma geométrica
+            </summary>
+            <param name="forma">Objeto representando uma forma geométrica (círculo, retângulo, etc.)</param>
+            <returns>Área da forma geométrica</returns>
+            <remarks>
+            Exemplo de requisição para círculo:
+            
+                POST /api/v1/calculos/area
+                {
+                    "tipo": "circulo",
+                    "raio": 10
+                }
+                
+            Exemplo de requisição para retângulo:
+            
+                POST /api/v1/calculos/area
+                {
+                    "tipo": "retangulo",
+                    "base": 10,
+                    "altura": 5
+                }
+            </remarks>
+            <response code="200">Retorna a área calculada com sucesso</response>
+            <response code="400">Se a forma não implementar ICalculos2D ou dados inválidos</response>
+        </member>
+        <member name="M:CalculadoraApplication.Controllers.CalculadoraController.CalcularPerimetro(System.Object)">
+            <summary>
+            Calcula o perímetro de uma forma geométrica
+            </summary>
+            <param name="forma">Objeto representando uma forma geométrica 2D (círculo, retângulo, etc.)</param>
+            <returns>Perímetro da forma geométrica</returns>
+            <remarks>
+            Exemplo de requisição para círculo:
+            
+                POST /api/v1/calculos/perimetro
+                {
+                    "tipo": "circulo",
+                    "raio": 10
+                }
+                
+            Exemplo de requisição para retângulo:
+            
+                POST /api/v1/calculos/perimetro
+                {
+                    "tipo": "retangulo",
+                    "base": 10,
+                    "altura": 5
+                }
+            </remarks>
+            <response code="200">Retorna o perímetro calculado com sucesso</response>
+            <response code="400">Se a forma não implementar ICalculos2D ou dados inválidos</response>
+        </member>
+        <member name="M:CalculadoraApplication.Controllers.CalculadoraController.CalcularVolume(System.Object)">
+            <summary>
+            Calcula o volume de uma forma geométrica
+            </summary>
+            <param name="forma">Objeto representando uma forma geométrica 3D (esfera, cubo, etc.)</param>
+            <returns>Volume da forma geométrica</returns>
+            <remarks>
+            Exemplo de requisição para esfera:
+            
+                POST /api/v1/calculos/volume
+                {
+                    "tipo": "esfera",
+                    "raio": 10
+                }
+            </remarks>
+            <response code="200">Retorna o volume calculado com sucesso</response>
+            <response code="400">Se a forma não implementar ICalculos3D ou dados inválidos</response>
+        </member>
+    </members>
+</doc>

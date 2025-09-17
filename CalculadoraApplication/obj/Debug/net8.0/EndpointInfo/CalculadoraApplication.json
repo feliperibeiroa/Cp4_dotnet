@@ -1,0 +1,189 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Calculadora API",
+    "description": "API para cálculos de área, perímetro e volume de formas geométricas",
+    "contact": {
+      "name": "Desenvolvedor",
+      "email": "dev@calculadora.com"
+    },
+    "version": "v1"
+  },
+  "paths": {
+    "/api/v1/calculos/area": {
+      "post": {
+        "tags": [
+          "Calculadora"
+        ],
+        "summary": "Calcula a área de uma forma geométrica",
+        "description": "Exemplo de requisição para círculo:\r\n\r\n    POST /api/v1/calculos/area\r\n    {\r\n        \"tipo\": \"circulo\",\r\n        \"raio\": 10\r\n    }\r\n    \r\nExemplo de requisição para retângulo:\r\n\r\n    POST /api/v1/calculos/area\r\n    {\r\n        \"tipo\": \"retangulo\",\r\n        \"base\": 10,\r\n        \"altura\": 5\r\n    }",
+        "requestBody": {
+          "description": "Objeto representando uma forma geométrica (círculo, retângulo, etc.)",
+          "content": {
+            "application/json": {
+              "schema": { }
+            },
+            "text/json": {
+              "schema": { }
+            },
+            "application/*+json": {
+              "schema": { }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Retorna a área calculada com sucesso"
+          },
+          "400": {
+            "description": "Se a forma não implementar ICalculos2D ou dados inválidos",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculos/perimetro": {
+      "post": {
+        "tags": [
+          "Calculadora"
+        ],
+        "summary": "Calcula o perímetro de uma forma geométrica",
+        "description": "Exemplo de requisição para círculo:\r\n\r\n    POST /api/v1/calculos/perimetro\r\n    {\r\n        \"tipo\": \"circulo\",\r\n        \"raio\": 10\r\n    }\r\n    \r\nExemplo de requisição para retângulo:\r\n\r\n    POST /api/v1/calculos/perimetro\r\n    {\r\n        \"tipo\": \"retangulo\",\r\n        \"base\": 10,\r\n        \"altura\": 5\r\n    }",
+        "requestBody": {
+          "description": "Objeto representando uma forma geométrica 2D (círculo, retângulo, etc.)",
+          "content": {
+            "application/json": {
+              "schema": { }
+            },
+            "text/json": {
+              "schema": { }
+            },
+            "application/*+json": {
+              "schema": { }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Retorna o perímetro calculado com sucesso"
+          },
+          "400": {
+            "description": "Se a forma não implementar ICalculos2D ou dados inválidos",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calculos/volume": {
+      "post": {
+        "tags": [
+          "Calculadora"
+        ],
+        "summary": "Calcula o volume de uma forma geométrica",
+        "description": "Exemplo de requisição para esfera:\r\n\r\n    POST /api/v1/calculos/volume\r\n    {\r\n        \"tipo\": \"esfera\",\r\n        \"raio\": 10\r\n    }",
+        "requestBody": {
+          "description": "Objeto representando uma forma geométrica 3D (esfera, cubo, etc.)",
+          "content": {
+            "application/json": {
+              "schema": { }
+            },
+            "text/json": {
+              "schema": { }
+            },
+            "application/*+json": {
+              "schema": { }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Retorna o volume calculado com sucesso"
+          },
+          "400": {
+            "description": "Se a forma não implementar ICalculos3D ou dados inválidos",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
+      }
+    }
+  }
+}
