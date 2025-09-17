@@ -11,6 +11,7 @@
   <ItemGroup>
     <None Remove="Models\Interfaces\ICalculos" />
     <None Remove="Models\Interfaces\NewFile.txt" />
+    <None Remove="NewFile.txt" />
   </ItemGroup>
 
   <ItemGroup>
